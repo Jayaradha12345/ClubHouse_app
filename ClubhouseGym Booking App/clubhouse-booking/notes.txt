@@ -1,0 +1,35 @@
+ the Spring IoC Container automatically creates, manages, and injects instances (called Beans) wherever needed.
+
+ Made API_URL dynamic in  frontend/js/config.js
+ so it automatically works on both localhost and your AWS EC2 Public IP.
+Bundled frontend into Spring Boot: Copied all frontend files (index.html, css/, js/, html/) into src/main/resources/static/.
+Built production package: Successfully generated the self-contained production executable:
+
+start the application again:
+Check your new Public IP in the AWS console.
+Connect via SSH or EC2 Instance Connect using the new IP.
+Start your app:
+bash
+nohup java -Xmx350m -jar clubhouse-booking-0.0.1-SNAPSHOT.jar > app.log 2>&1 &
+Open http://<NEW_PUBLIC_IP>:8080 in your browser.
+
+
+
+Summary:
+Local MySQL (on your laptop): Used only when you run ClubhouseBookingApplication locally on your laptop (http://localhost:8080).
+EC2 MySQL (on AWS Cloud): Used whenever anyone uses your deployed website (http://54.252.253.104:8080).
+This is standard industry practice: your Development Database (local laptop) is kept completely separate from your Production/Cloud Database (AWS).
+
+
+sudo swapon /swapfile 2>/dev/null; nohup java -Xmx250m -jar clubhouse-booking-0.0.1-SNAPSHOT.jar > app.log 2>&1 &
+
+
+to find current public Ip :curl ifconfig.me
+
+sudo swapon /swapfile 2>/dev/null;
+ sudo systemctl daemon-reload; 
+ sudo systemctl restart mysql;
+ pkill -f clubhouse-booking; 
+ nohup java -Xmx250m -jar clubhouse-booking-0.0.1-SNAPSHOT.jar > app.log 2>&1 &
+
+

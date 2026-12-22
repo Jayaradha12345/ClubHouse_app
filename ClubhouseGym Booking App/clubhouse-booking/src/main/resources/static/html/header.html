@@ -1,0 +1,19 @@
+<header class="header">
+  <div class="brand">
+    <h2>Tambarilla Clubhouse</h2>
+    <span class="sub-text">Owners Welfare Association (41 Villas)</span>
+  </div>
+  
+  <div id="user-info" class="user-info" style="display: none;">
+    <span id="user-display" class="user-name">Resident</span>
+    <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+  </div>
+</header>
+
+<nav class="nav-bar" id="main-nav" style="display: none;">
+  <button class="nav-btn active" onclick="showTab('hall-tab')">Community Hall</button>
+  <button class="nav-btn" onclick="showTab('gym-tab')">Gym Slots</button>
+  <button class="nav-btn" onclick="showTab('family-tab')">Family List</button>
+  <button class="nav-btn" onclick="showTab('bookings-tab')">My Bookings</button>
+  <button class="nav-btn admin-btn" id="admin-nav-btn" onclick="showTab('admin-tab')" style="display: none;">Admin Panel</button>
+</nav>

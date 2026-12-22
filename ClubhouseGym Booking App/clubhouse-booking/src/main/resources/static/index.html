@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambarilla Owners Welfare Association - Clubhouse & Gym</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <h2>Tambarilla Clubhouse</h2>
+      <span class="sub-text">Owners Welfare Association (41 Villas)</span>
+    </div>
+    
+    <div id="user-info" class="user-info" style="display: none;">
+      <span id="user-display" class="user-name">Resident</span>
+      <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <div id="login-section" class="container">
+    <div class="card login-card">
+      <h3 class="card-title text-center">Resident Login</h3>
+      <p class="text-muted text-center">Sign in with your registered villa account</p>
+      
+      <div class="form-group">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" placeholder="e.g., john@tambarilla.com">
+      </div>
+      
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password">
+      </div>
+      
+      <button onclick="login()" class="btn btn-primary w-100">Sign In to Portal</button>
+      <p id="login-msg" class="msg-error"></p>
+    </div>
+  </div>
+
+  <nav class="nav-bar" id="main-nav" style="display: none;">
+    <button class="nav-btn active" onclick="showTab('hall-tab')">Community Hall</button>
+    <button class="nav-btn" onclick="showTab('gym-tab')">Gym Slots</button>
+    <button class="nav-btn" onclick="showTab('family-tab')">Family List</button>
+    <button class="nav-btn" onclick="showTab('bookings-tab')">My Bookings</button>
+    <button class="nav-btn admin-btn" id="admin-nav-btn" onclick="showTab('admin-tab')" style="display: none;">Admin Panel</button>
+  </nav>
+
+  <main class="container" id="app-content" style="display: none;">
+    
+    <div id="hall-tab" class="tab-content">
+      <div class="card hall-booking-card">
+        <h3 class="card-title">Book Community Hall</h3>
+        <p class="text-muted">Exclusive single-booking system. Overlapping time slots are strictly rejected.</p>
+        
+        <div class="form-group">
+          <label for="hall-date">Booking Date</label>
+          <input type="date" id="hall-date">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label>Start Time</label>
+            <div class="time-picker-row">
+              <select id="hall-start-hour">
+                <option value="01">01</option>
+                <option value="02">02</option>
+                <option value="03">03</option>
+                <option value="04">04</option>
+                <option value="05">05</option>
+                <option value="06">06</option>
+                <option value="07">07</option>
+                <option value="08">08</option>
+                <option value="09" selected>09</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+              </select>
+              <span class="time-separator">:</span>
+              <select id="hall-start-min">
+                <option value="00" selected>00</option>
+                <option value="15">15</option>
+                <option value="30">30</option>
+                <option value="45">45</option>
+              </select>
+              <select id="hall-start-ampm" class="time-ampm">
+                <option value="AM" selected>AM</option>
+                <option value="PM">PM</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group flex-1">
+            <label>End Time</label>
+            <div class="time-picker-row">
+              <select id="hall-end-hour">
+                <option value="01">01</option>
+                <option value="02">02</option>
+                <option value="03">03</option>
+                <option value="04">04</option>
+                <option value="05">05</option>
+                <option value="06">06</option>
+                <option value="07">07</option>
+                <option value="08">08</option>
+                <option value="09">09</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12" selected>12</option>
+              </select>
+              <span class="time-separator">:</span>
+              <select id="hall-end-min">
+                <option value="00" selected>00</option>
+                <option value="15">15</option>
+                <option value="30">30</option>
+                <option value="45">45</option>
+              </select>
+              <select id="hall-end-ampm" class="time-ampm">
+                <option value="AM">AM</option>
+                <option value="PM" selected>PM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="hall-purpose">Event Purpose / Occasion</label>
+          <input type="text" id="hall-purpose" placeholder="e.g., Birthday Party, Family Gathering">
+        </div>
+        
+        <button onclick="bookCommunityHall()" class="btn btn-primary w-100">Confirm Hall Reservation</button>
+        <p id="hall-msg" class="status-msg"></p>
+      </div>
+    </div>
+
+    <div id="gym-tab" class="tab-content" style="display: none;">
+      
+      <div class="card sub-card">
+        <div class="flex-between">
+          <div>
+            <h3 class="card-title">Gym Subscription</h3>
+            <p id="sub-status-text" class="text-muted">Checking subscription status...</p>
+          </div>
+          <div class="sub-renew-box">
+            <label for="renew-month"><b>Renew Until:</b></label>
+            <input type="month" id="renew-month">
+            <button onclick="renewGymSubscription()" class="btn btn-primary btn-sm">Renew Pass</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <h3 class="card-title">Monthly Recurring Gym Slots</h3>
+            <p class="text-muted">Maximum capacity of <b>3 people</b> per recurring 1-hour time slot per month.</p>
+          </div>
+          <div class="month-selector">
+            <label for="gym-month"><b>Active Month:</b></label>
+            <input type="month" id="gym-month" onchange="loadGymSlots()">
+          </div>
+        </div>
+
+        <div id="gym-slots-container" class="gym-grid"></div>
+      </div>
+    </div>
+
+    <div id="family-tab" class="tab-content" style="display: none;">
+      <div class="card">
+        <h3 class="card-title">Add Household Family Member</h3>
+        <p class="text-muted">Register family members under your villa to book recurring Gym slots on their behalf.</p>
+        
+        <div class="form-row">
+          <input type="text" id="family-name" placeholder="Full Name" class="flex-2">
+          <select id="family-relation" class="flex-1">
+            <option value="Spouse">Spouse</option>
+            <option value="Son">Son</option>
+            <option value="Daughter">Daughter</option>
+            <option value="Parent">Parent</option>
+            <option value="Sibling">Sibling</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="number" id="family-age" placeholder="Age" min="1" max="110" class="flex-1">
+          <button onclick="addFamilyMember()" class="btn btn-primary">+ Add Member</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Registered Family Members List</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Full Name</th>
+              <th>Relationship</th>
+              <th>Age</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="family-list-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="bookings-tab" class="tab-content" style="display: none;">
+      <div class="card">
+        <h3 class="card-title">My Community Hall Reservations</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time Slot</th>
+              <th>Purpose</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="my-hall-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">My Gym Monthly Registrations</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Time Slot</th>
+              <th>Beneficiary</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="my-gym-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="admin-tab" class="tab-content" style="display: none;">
+      <div class="card">
+        <h3 class="card-title">Onboard New Villa Member</h3>
+        <p class="text-muted">Register a new villa household representative into the association roster.</p>
+        
+        <div class="admin-form-grid">
+          <input type="text" id="adm-villa" placeholder="Villa No (e.g. Villa-42)">
+          <input type="text" id="adm-name" placeholder="Full Name">
+          <input type="email" id="adm-email" placeholder="Email Address">
+          <input type="password" id="adm-pass" placeholder="Initial Password">
+          <input type="text" id="adm-phone" placeholder="Phone Number">
+          <button onclick="addMemberByAdmin()" class="btn btn-primary">Add Villa Member</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">All Villa Representatives (41 Villas Roster)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Villa No</th>
+              <th>Resident Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Role</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-members-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">All Community Hall Bookings (Across All Villas)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Villa</th>
+              <th>Booked By</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Purpose</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-hall-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">All Gym Registrations (Across All Villas)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Villa</th>
+              <th>Resident</th>
+              <th>Month</th>
+              <th>Time Slot</th>
+              <th>Beneficiary</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-gym-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/hall.js"></script>
+  <script src="js/gym.js"></script>
+  <script src="js/family.js"></script>
+  <script src="js/bookings.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

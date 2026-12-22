@@ -1,0 +1,83 @@
+<div id="hall-tab" class="tab-content">
+  <div class="card hall-booking-card">
+    <h3 class="card-title">Book Community Hall</h3>
+    <p class="text-muted">Exclusive single-booking system. Overlapping time slots are strictly rejected.</p>
+    
+    <div class="form-group">
+      <label for="hall-date">Booking Date</label>
+      <input type="date" id="hall-date">
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group flex-1">
+        <label>Start Time</label>
+        <div class="time-picker-row">
+          <select id="hall-start-hour">
+            <option value="01">01</option>
+            <option value="02">02</option>
+            <option value="03">03</option>
+            <option value="04">04</option>
+            <option value="05">05</option>
+            <option value="06">06</option>
+            <option value="07">07</option>
+            <option value="08">08</option>
+            <option value="09" selected>09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+          </select>
+          <span class="time-separator">:</span>
+          <select id="hall-start-min">
+            <option value="00" selected>00</option>
+            <option value="15">15</option>
+            <option value="30">30</option>
+            <option value="45">45</option>
+          </select>
+          <select id="hall-start-ampm" class="time-ampm">
+            <option value="AM" selected>AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-group flex-1">
+        <label>End Time</label>
+        <div class="time-picker-row">
+          <select id="hall-end-hour">
+            <option value="01">01</option>
+            <option value="02">02</option>
+            <option value="03">03</option>
+            <option value="04">04</option>
+            <option value="05">05</option>
+            <option value="06">06</option>
+            <option value="07">07</option>
+            <option value="08">08</option>
+            <option value="09">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12" selected>12</option>
+          </select>
+          <span class="time-separator">:</span>
+          <select id="hall-end-min">
+            <option value="00" selected>00</option>
+            <option value="15">15</option>
+            <option value="30">30</option>
+            <option value="45">45</option>
+          </select>
+          <select id="hall-end-ampm" class="time-ampm">
+            <option value="AM">AM</option>
+            <option value="PM" selected>PM</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="hall-purpose">Event Purpose / Occasion</label>
+      <input type="text" id="hall-purpose" placeholder="e.g., Birthday Party, Family Gathering">
+    </div>
+    
+    <button onclick="bookCommunityHall()" class="btn btn-primary w-100">Confirm Hall Reservation</button>
+    <p id="hall-msg" class="status-msg"></p>
+  </div>
+</div>

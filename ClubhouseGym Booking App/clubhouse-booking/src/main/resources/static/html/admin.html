@@ -1,0 +1,32 @@
+<div id="admin-tab" class="tab-content" style="display: none;">
+  <div class="card">
+    <h3 class="card-title">Onboard New Villa Member</h3>
+    <p class="text-muted">Register a new villa household representative into the association roster.</p>
+    
+    <div class="admin-form-grid">
+      <input type="text" id="adm-villa" placeholder="Villa No (e.g. Villa-42)">
+      <input type="text" id="adm-name" placeholder="Full Name">
+      <input type="email" id="adm-email" placeholder="Email Address">
+      <input type="password" id="adm-pass" placeholder="Initial Password">
+      <input type="text" id="adm-phone" placeholder="Phone Number">
+      <button onclick="addMemberByAdmin()" class="btn btn-primary">Add Villa Member</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">All Villa Representatives (41 Villas Roster)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Villa No</th>
+          <th>Resident Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Role</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="admin-members-body"></tbody>
+    </table>
+  </div>
+</div>

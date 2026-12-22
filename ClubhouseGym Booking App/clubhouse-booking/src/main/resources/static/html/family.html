@@ -1,0 +1,35 @@
+<div id="family-tab" class="tab-content" style="display: none;">
+  <div class="card">
+    <h3 class="card-title">Add Household Family Member</h3>
+    <p class="text-muted">Register family members under your villa to book recurring Gym slots on their behalf.</p>
+    
+    <div class="form-row">
+      <input type="text" id="family-name" placeholder="Full Name" class="flex-2">
+      <select id="family-relation" class="flex-1">
+        <option value="Spouse">Spouse</option>
+        <option value="Son">Son</option>
+        <option value="Daughter">Daughter</option>
+        <option value="Parent">Parent</option>
+        <option value="Sibling">Sibling</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="number" id="family-age" placeholder="Age" min="1" max="110" class="flex-1">
+      <button onclick="addFamilyMember()" class="btn btn-primary">+ Add Member</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">Registered Family Members List</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Full Name</th>
+          <th>Relationship</th>
+          <th>Age</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="family-list-body"></tbody>
+    </table>
+  </div>
+</div>

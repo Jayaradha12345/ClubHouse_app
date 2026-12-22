@@ -1,0 +1,45 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+th, td {
+  border: 1px solid #e2e8f0;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+th {
+  background-color: #f8fafc;
+  font-weight: 700;
+  color: #475569;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-green { 
+  background-color: #dcfce7; 
+  color: #15803d; 
+}
+
+.badge-red { 
+  background-color: #fee2e2; 
+  color: #b91c1c; 
+}
+
+.badge-blue { 
+  background-color: #dbeafe; 
+  color: #1d4ed8; 
+}

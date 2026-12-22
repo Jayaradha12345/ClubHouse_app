@@ -1,0 +1,16 @@
+<div id="gym-tab" class="tab-content" style="display: none;">
+  <div class="card">
+    <div class="flex-between">
+      <div>
+        <h3 class="card-title">Monthly Recurring Gym Slots</h3>
+        <p class="text-muted">Maximum capacity of <b>3 people</b> per recurring 1-hour time slot per month.</p>
+      </div>
+      <div class="month-selector">
+        <label for="gym-month"><b>Active Month:</b></label>
+        <input type="month" id="gym-month" onchange="loadGymSlots()">
+      </div>
+    </div>
+
+    <div id="gym-slots-container" class="gym-grid"></div>
+  </div>
+</div>

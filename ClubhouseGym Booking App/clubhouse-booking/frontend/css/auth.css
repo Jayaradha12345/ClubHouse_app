@@ -1,0 +1,13 @@
+.login-card {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 35px 30px;
+}
+
+.msg-error {
+  color: #ef4444;
+  font-size: 14px;
+  margin-top: 12px;
+  text-align: center;
+  min-height: 20px;
+}
